@@ -18,8 +18,8 @@
     <nav id="mainNav">
       <button class="nav-item active" data-page="dashboard"><span>◫</span> Overview</button>
       <button class="nav-item" data-page="ideas"><span>✳</span> Idea Lab <em id="ideaCount">10</em></button>
-      <button class="nav-item" data-page="scripts"><span>▤</span> Script Studio</button>
-      <button class="nav-item" data-page="storyboard"><span>▧</span> Visual Storyboard</button>
+      <button class="nav-item" data-page="scripts"><span>▤</span> Prompt Studio</button>
+      <button class="nav-item" data-page="storyboard"><span>▧</span> Scene & Audio</button>
       <button class="nav-item" data-page="production"><span>◉</span> Production Board</button>
       <button class="nav-item" data-page="calendar"><span>▦</span> Content Calendar</button>
     </nav>
@@ -37,15 +37,15 @@
         <div class="hero-head"><div><h1>Build the<br><span>impossible.</span></h1><p class="muted hero-copy">Turn engineering ideas into cinematic stories.<br>Your AI-assisted documentary production starts here.</p></div><div class="hero-stamp"><span>EST.</span><b>2026</b><small>ENGINEERING<br>THE IMPOSSIBLE</small></div></div>
         <div class="metrics">
           <div class="metric"><small>IDEAS IN PIPELINE</small><strong id="mIdeas">10</strong><span class="metric-note">Ready to develop</span></div>
-          <div class="metric"><small>SCRIPTS DRAFTED</small><strong id="mScripts">0</strong><span class="metric-note">Original narratives</span></div>
+          <div class="metric"><small>SCRIPTS DRAFTED</small><strong id="mScripts">0</strong><span class="metric-note">Prompt packs</span></div>
           <div class="metric"><small>IN PRODUCTION</small><strong id="mProduction">0</strong><span class="metric-note">Active projects</span></div>
           <div class="metric"><small>PUBLISHED</small><strong id="mPublished">0</strong><span class="metric-note">Live episodes</span></div>
         </div>
         <div class="section-head"><div><div class="eyebrow">START CREATING</div><h2>Production shortcuts</h2></div><span class="micro">01 — 04</span></div>
         <div class="shortcut-grid">
           <button class="shortcut" data-go="ideas"><span class="shortcut-icon">✳</span><b>Explore an idea</b><small>Find a story worth telling.</small><span class="shortcut-arrow">↗</span></button>
-          <button class="shortcut" data-go="scripts"><span class="shortcut-icon">▤</span><b>Write a script</b><small>Build a documentary narrative.</small><span class="shortcut-arrow">↗</span></button>
-          <button class="shortcut" data-go="storyboard"><span class="shortcut-icon">▧</span><b>Plan the visuals</b><small>Design scenes and AI prompts.</small><span class="shortcut-arrow">↗</span></button>
+          <button class="shortcut" data-go="scripts"><span class="shortcut-icon">▤</span><b>Build a prompt pack</b><small>Create image, video and sound prompts.</small><span class="shortcut-arrow">↗</span></button>
+          <button class="shortcut" data-go="storyboard"><span class="shortcut-icon">▧</span><b>Design each scene</b><small>Control shots, motion and sound.</small><span class="shortcut-arrow">↗</span></button>
           <button class="shortcut" data-go="production"><span class="shortcut-icon">◉</span><b>Track production</b><small>Move episodes to completion.</small><span class="shortcut-arrow">↗</span></button>
         </div>
         <div class="section-head"><div><div class="eyebrow">EDITOR'S PICKS</div><h2>Stories to engineer</h2></div><button class="text-btn" data-go="ideas">View all ideas ↗</button></div>
@@ -58,16 +58,20 @@
         <div class="idea-grid" id="ideaGrid"></div>
       </section>
       <section class="page" id="page-scripts">
-        <div class="eyebrow">02 / NARRATIVE DEVELOPMENT</div><div class="page-title-row"><div><h1>Script <span>Studio.</span></h1><p class="muted">Shape research into a documentary that earns the viewer's attention.</p></div><button class="primary-btn" id="newScriptBtn">＋ New script</button></div>
-        <div class="editor-layout"><div class="panel script-list-panel"><div class="panel-head"><b>YOUR SCRIPTS</b><span id="scriptTotal">0</span></div><div id="scriptList" class="script-list"></div></div><div class="panel editor-panel"><div class="editor-empty" id="scriptEmpty"><span>▤</span><h3>Select a script or start fresh</h3><p>Your narrative workspace will appear here.</p><button class="primary-btn" id="emptyNewScript">Create a script</button></div><div id="scriptEditor" hidden><div class="editor-top"><span class="tag">DOCUMENTARY SCRIPT</span><button class="text-btn" id="deleteScriptBtn">Delete</button></div><input class="title-input" id="scriptTitle" placeholder="Episode title"/><div class="editor-meta"><label>Target duration <select id="scriptDuration"><option>8–10 minutes</option><option>10–12 minutes</option><option>12–15 minutes</option><option>15–20 minutes</option></select></label><label>Target audience <select id="scriptAudience"><option>US / UK / Canada / Australia</option><option>Global English audience</option></select></label></div><div class="script-fields"><label>THE HOOK <small>0:00–0:30 · Make the question impossible to ignore.</small><textarea id="hook" rows="4" placeholder="What if an entire city lost access to clean water tomorrow?"></textarea></label><label>CONTEXT & STAKES <small>Establish the real-world problem.</small><textarea id="context" rows="5" placeholder="Set the scene, explain why this matters..."></textarea></label><label>ENGINEERING EXPLAINED <small>Core mechanism, constraints, trade-offs, evidence.</small><textarea id="engineering" rows="7" placeholder="Explain how the system works. Separate proven technology from conceptual design..."></textarea></label><label>ESCALATION & PAYOFF <small>Reveal the challenge, then deliver a meaningful answer.</small><textarea id="payoff" rows="5" placeholder="What could fail? What does the engineering solution achieve?"></textarea></label><label>OUTRO & SOURCES <small>Close with a question and record sources for fact-checking.</small><textarea id="outro" rows="4" placeholder="The future of infrastructure may depend on..."></textarea></label></div><div class="editor-actions"><span id="scriptSaveStatus">Autosaves in this browser</span><button class="secondary-btn" id="copyScriptBtn">Copy full script</button><button class="primary-btn" id="toStoryboardBtn">Build storyboard →</button></div></div></div></div>
-      </section>
-      <section class="page" id="page-storyboard">
-        <div class="eyebrow">03 / VISUAL DIRECTION</div><div class="page-title-row"><div><h1>Visual <span>Storyboard.</span></h1><p class="muted">Turn the narrative into a sequence of intentional cinematic shots.</p></div><button class="primary-btn" id="addSceneBtn">＋ Add scene</button></div>
-        <div class="story-tools panel"><label>Episode <select id="storyScriptSelect"><option value="">Select a script...</option></select></label><span class="micro">16:9 CINEMATIC • VISUAL CONSISTENCY MATTERS</span></div>
-        <div id="sceneList" class="scene-list"></div>
-        <div class="bottom-note"><span>✳</span><p><b>Prompt discipline</b> — Keep architecture, geography, materials, lighting, and character details consistent across shots. AI-generated visuals must not be presented as documentary evidence of real events.</p></div>
-      </section>
-      <section class="page" id="page-production">
+<div class="eyebrow">02 / PROMPT ENGINEERING</div><div class="page-title-row"><div><h1>Prompt <span>Studio.</span></h1><p class="muted">Visual-only episodes. No voice-over, dialogue or spoken narration. Generate image, video and sound-design prompts scene by scene.</p></div><button class="primary-btn" id="generatePackBtn">✳ Generate prompt pack</button></div>
+<div class="prompt-layout"><div class="panel prompt-config"><div class="panel-head"><b>EPISODE BLUEPRINT</b><span>01 / INPUT</span></div>
+<label>Episode title<input id="promptTitle" placeholder="Building a Self-Sustaining House in the Forest"/></label>
+<label>Core concept<textarea id="promptConcept" rows="4" placeholder="Describe the engineering project, challenge and final result."></textarea></label>
+<label>Location / environment<input id="promptLocation" value="Remote temperate forest, Pacific Northwest"/></label>
+<label>Main subject / design<input id="promptSubject" placeholder="A compact off-grid cabin with timber structure, solar roof and rainwater system"/></label>
+<div class="two-fields"><label>Video duration<select id="promptDuration"><option value="60">60 seconds</option><option value="180">3 minutes</option><option value="300" selected>5 minutes</option><option value="480">8 minutes</option><option value="600">10 minutes</option></select></label><label>Scene length<select id="sceneDuration"><option value="5">5 seconds</option><option value="6" selected>6 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></label></div>
+<label>Visual style<select id="promptStyle"><option value="cinematic photorealism, premium engineering documentary, natural color grading">Cinematic engineering documentary</option><option value="ultra realistic construction timelapse, fixed camera, natural daylight">Realistic construction timelapse</option><option value="cinematic ASMR, tactile macro details, calm natural lighting">ASMR close-up details</option><option value="architectural visualization, precise cutaway, physically plausible materials">Architectural visualization</option></select></label>
+<label>Sound direction<select id="soundStyle"><option value="natural location ambience, detailed foley, subtle low cinematic texture, no music vocals">Natural ambience + engineering foley</option><option value="pure ASMR foley, close-miked tool sounds, no music, no speech">Pure ASMR foley</option><option value="cinematic instrumental score, restrained, no vocals, layered environmental sound">Cinematic instrumental + ambience</option></select></label>
+<button class="primary-btn full-btn" id="generatePackBtn2">Generate scenes & prompts →</button><p class="form-hint">Builds prompt text only. Image, video and audio files are generated in your chosen AI tools.</p></div>
+<div class="prompt-preview"><div class="panel prompt-intro"><div class="eyebrow">YOUR OUTPUT</div><h2>Visual-first storytelling.</h2><p class="muted">Each scene includes a still-image prompt, image-to-video motion prompt, and audio / sound-design prompt. No spoken narration.</p><div class="prompt-legend"><span>▧ IMAGE PROMPT</span><span>▶ VIDEO PROMPT</span><span>♫ AUDIO PROMPT</span></div></div><div id="promptPackEmpty" class="panel empty-prompt"><span>✳</span><b>Your prompt pack will appear here</b><small>Complete the episode blueprint and generate scenes.</small></div><div id="promptPackList" class="prompt-pack-list"></div></div></div>
+</section>
+<section class="page" id="page-storyboard"><div class="eyebrow">03 / SCENE & SOUND DIRECTION</div><div class="page-title-row"><div><h1>Scene <span>Library.</span></h1><p class="muted">All generated image, video and audio prompts are organized in Prompt Studio.</p></div><button class="primary-btn" data-go="scripts">Open Prompt Studio →</button></div><div class="panel prompt-intro"><h2>One visual identity. Three prompt layers.</h2><p class="muted">Image prompt defines the frame. Video prompt defines camera and physical motion. Audio prompt defines ambience and foley. Keep the same architecture, materials, location, lighting and object proportions across shots.</p></div></section>
+<section class="page" id="page-production">
         <div class="eyebrow">04 / EXECUTION & DELIVERY</div><div class="page-title-row"><div><h1>Production <span>Board.</span></h1><p class="muted">Keep every episode moving from concept to published story.</p></div><button class="primary-btn" id="newProductionBtn">＋ Add project</button></div>
         <div class="board" id="productionBoard"></div>
       </section>
