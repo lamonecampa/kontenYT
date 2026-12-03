@@ -1,27 +1,21 @@
 # Impossible Studio — Engineering the Impossible
 
-A responsive, browser-based content planning studio for the **Engineering the Impossible** YouTube channel.
+A browser-based visual-only production workspace for the channel.
 
-## Features
-- Idea Lab with seeded editorial ideas, pillar filters, status tracking, and custom ideas.
-- Script Studio with structured documentary sections and local autosave.
-- Visual Storyboard with per-scene narration and AI visual prompt fields.
-- Production Kanban board from Idea through Published.
-- Monthly content calendar.
-- Channel identity and editorial standards.
-- JSON backup/export.
+## Workflow
+- Idea Lab: collect and classify episode ideas.
+- Prompt Studio: generate scene-by-scene image prompts, image-to-video motion prompts, and audio / sound-design prompts.
+- Production Board and Content Calendar: manage delivery.
+- Studio Settings: maintain channel identity.
+
+## No narration by design
+Prompt templates exclude voice-over, dialogue, spoken words, subtitles and lyrics. Audio prompts focus on ambience, foley and optional instrumental music.
 
 ## Run locally
-No build step or dependencies are required. Open `index.html` in a browser, or serve the folder with a static server:
-
-```bash
-python -m http.server 8080
-```
-
-Then visit http://localhost:8080.
+Open index.html or run `python -m http.server 8080`, then visit http://localhost:8080.
 
 ## Data and limitations
-Workspace data is stored in the browser's localStorage. Export regular JSON backups. This initial version does not call an LLM or generate images/videos; it is a planning and production workspace. AI-provider integrations should be added through a secure backend so API keys are never exposed in browser code.
+Data is stored in browser localStorage. Export backups regularly. Prompt Studio creates prompt text only; it does not itself generate image, video or audio media or call AI providers. Keep API keys out of frontend code.
 
 ## Deploy
-The project is static and can be hosted with GitHub Pages, Netlify, or Cloudflare Pages.
+Static hosting via GitHub Pages, Netlify or Cloudflare Pages.
